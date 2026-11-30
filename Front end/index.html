@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBite — Canteen Pre-Order &amp; Queue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-badge">🍽️</div>
+      <div>
+        <h1 class="brand-title">CampusBite</h1>
+        <p class="brand-sub">Pre-Order &amp; Live Queue</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div id="studentSessionBadge" class="session-pill">Guest Student</div>
+      <button id="openAuthBtn" class="btn-outline">Login / Register</button>
+      <button id="logoutBtn" class="btn-outline hidden">Student Logout</button>
+      <button id="openAdminBtn" class="btn-outline">Admin Login</button>
+      <button id="adminLogoutBtn" class="btn-outline hidden">Admin Logout</button>
+    </div>
+  </header>
+
+  <main id="studentView" class="container student-layout">
+    <section class="menu-column">
+      <div class="section-head">
+        <div>
+          <h2>Student Food Menu</h2>
+          <p class="muted">Browse items, prices &amp; availability — get a token like <strong>C105</strong>[cite: 20].</p>
+        </div>
+        <div id="categoryFilters" class="filter-pills">
+          <button class="pill active" data-cat="All">All</button>
+          <button class="pill" data-cat="Snacks">Snacks</button>
+          <button class="pill" data-cat="Meals">Meals</button>
+          <button class="pill" data-cat="Beverages">Beverages</button>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="menu-grid"></div>
+
+      <div class="card tracking-section">
+        <div class="card-header-row">
+          <div>
+            <h3>Live Order Queue &amp; Tracking</h3>
+            <p class="muted">Status flow: <strong>Pending → Preparing → Ready → Collected</strong>[cite: 21, 22]</p>
+          </div>
+          <span class="tag-peach">Live Queue</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Order</th>
+                <th>Student</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="liveQueueBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card history-section">
+        <div class="card-header-row">
+          <div>
+            <h3>My Order History</h3>
+            <p class="muted">Previous orders for your roll number[cite: 20].</p>
+          </div>
+        </div>
+        <div id="orderHistoryList" class="history-list"></div>
+      </div>
+    </section>
+
+    <aside class="cart-column">
+      <div class="card cart-card">
+        <h3>Your Order Cart</h3>
+        <div id="cartItemsList" class="cart-items"></div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Est. Prep Time</span>
+            <strong id="cartPrepTime">0 mins</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Payable</span>
+            <strong id="cartTotal">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="form-stack">
+          <input id="orderStudentName" type="text" placeholder="Student Name (e.g., Phalit)" />
+          <input id="orderRollNo" type="text" placeholder="Roll No / ID (e.g., 25109901)" />
+          <button id="placeOrderBtn" class="btn-primary">Place Order &amp; Get Token</button>
+        </div>
+
+        <div id="lastTokenBanner" class="token-banner hidden"></div>
+      </div>
+    </aside>
+  </main>
+
+  <main id="adminView" class="container admin-layout hidden">
+    <div class="stats-row">
+      <div class="card stat-card">
+        <span class="muted">Daily Orders</span>
+        <strong id="statDailyOrders">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="muted">Total Sales</span>
+        <strong id="statTotalSales">₹0.00</strong>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <section class="card">
+        <h3>Active Order Queue Controls</h3>
+        <p class="muted">Move orders through <strong>Pending → Preparing → Ready → Collected</strong>[cite: 21].</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Order</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Add / Edit Menu Item</h3>
+        <form id="menuForm" class="form-stack">
+          <input type="hidden" id="editItemId" />
+          <input id="menuName" type="text" placeholder="Item Name (e.g., Cheese Sandwich)" required />
+          <div class="two-col">
+            <select id="menuCategory">
+              <option value="Snacks">Snacks</option>
+              <option value="Meals">Meals</option>
+              <option value="Beverages">Beverages</option>
+            </select>
+            <input id="menuEmoji" type="text" placeholder="Emoji (🥪)" value="🥪" required />
+          </div>
+          <div class="two-col">
+            <input id="menuPrice" type="number" step="0.5" min="1" placeholder="Price (₹)" required />
+            <input id="menuPrep" type="number" min="1" placeholder="Prep Mins" value="6" required />
+          </div>
+          <label class="checkbox-row">
+            <input id="menuAvailable" type="checkbox" checked />
+            <span>Available for students</span>
+          </label>
+          <div class="two-col">
+            <button type="submit" id="saveMenuBtn" class="btn-primary">Save Menu Item</button>
+            <button type="button" id="clearMenuFormBtn" class="btn-outline">Clear</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>Menu Items, Prices &amp; Availability</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminMenuBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card card">
+      <div class="card-header-row">
+        <h3 id="authTitle">Student Login</h3>
+        <button id="closeAuthBtn" class="icon-btn">✕</button>
+      </div>
+      <div class="auth-switch">
+        <button id="switchLoginBtn" class="pill active">Login</button>
+        <button id="switchRegisterBtn" class="pill">Register</button>
+      </div>
+      <form id="authForm" class="form-stack">
+        <input id="authName" type="text" class="hidden" placeholder="Full Name" />
+        <input id="authRollNo" type="text" placeholder="Roll Number (e.g., 25109901)" required />
+        <input id="authPassword" type="password" placeholder="Password" required />
+        <button type="submit" id="authSubmitBtn" class="btn-primary">Continue</button>
+      </form>
+      <p id="authMessage" class="muted"></p>
+    </div>
+  </div>
+
+  <div id="adminAuthModal" class="modal hidden">
+    <div class="modal-card card">
+      <div class="card-header-row">
+        <h3>Admin Sign In</h3>
+        <button id="closeAdminAuthBtn" class="icon-btn" type="button">Close</button>
+      </div>
+      <form id="adminAuthForm" class="form-stack">
+        <input id="adminUsername" type="text" placeholder="Admin username" autocomplete="username" required />
+        <input id="adminPassword" type="password" placeholder="Admin password" autocomplete="current-password" required />
+        <button type="submit" class="btn-primary">Sign in to Admin Panel</button>
+      </form>
+      <p id="adminAuthMessage" class="muted"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
