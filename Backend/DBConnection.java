@@ -5,9 +5,11 @@ import java.sql.SQLException;
 public class DBConnection {
     private static final String URL = "jdbc:mysql://localhost:3306/canteen_db?useUnicode=true&characterEncoding=UTF-8";
     private static final String USER = "root";
-    private static final String PASS = "abcabc";
+    private static final String PASS = "DSvY1234@";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASS);
     }
 }
+
+//comment
